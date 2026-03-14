@@ -108,7 +108,7 @@ export function HeroCard() {
             delay: prefersReducedMotion ? 0 : 0.32,
             ease: "easeOut",
           }}
-          className="relative aspect-[3/4] w-full overflow-hidden rounded-xl md:w-64 lg:w-72"
+          className="relative aspect-square w-full overflow-hidden rounded-xl md:aspect-[3/4] md:w-64 lg:w-72"
         >
           <Image
             src="/images/profile.svg"
