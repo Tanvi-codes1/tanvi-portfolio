@@ -4,6 +4,7 @@ import { ThemeProvider } from "next-themes";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { PageTransition } from "@/components/layout/page-transition";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -34,7 +35,9 @@ export default function RootLayout({
         >
           <TooltipProvider>
             <Navbar />
-            <div className="min-h-screen">{children}</div>
+            <div className="min-h-screen">
+              <PageTransition>{children}</PageTransition>
+            </div>
             <Footer />
           </TooltipProvider>
         </ThemeProvider>

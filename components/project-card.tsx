@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { ExternalLink, Lock } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Card } from "@/components/ui/card";
 import { Tag } from "@/components/tag";
 import { buttonVariants } from "@/components/ui/button";
@@ -16,7 +17,14 @@ const accentBorderMap: Record<string, string> = {
   "vibrant-rose": "border-vibrant-rose/30 hover:border-vibrant-rose/60",
 };
 
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({
+  project,
+  index = 0,
+}: {
+  project: Project;
+  index?: number;
+}) {
+  const prefersReducedMotion = useReducedMotion();
   const borderClass =
     accentBorderMap[project.accentColor] ?? "border-border/50";
 
@@ -30,58 +38,62 @@ export function ProjectCard({ project }: { project: Project }) {
     : {};
 
   return (
-    <Card
-      className={cn(
-        "group overflow-hidden border-2 p-0 transition-all duration-250",
-        "hover:scale-[1.02] hover:shadow-lg",
-        borderClass,
-        project.link && "cursor-pointer"
-      )}
+    <motion.div
+      whileHover={prefersReducedMotion ? {} : { scale: 1.02 }}
+      transition={{ duration: 0.25 }}
     >
-      <Wrapper {...wrapperProps} className="block">
-        <div className="relative aspect-video w-full overflow-hidden">
-          <Image
-            src={project.image}
-            alt={project.title}
-            fill
-            className="object-cover transition-transform duration-250 group-hover:scale-105"
-          />
-        </div>
-
-        <div className="flex flex-col gap-3 p-5">
-          <div className="flex flex-wrap gap-1.5">
-            {project.tags.map((tag) => (
-              <Tag key={tag} label={tag} />
-            ))}
+      <Card
+        className={cn(
+          "group overflow-hidden border-2 p-0 transition-shadow duration-250 hover:shadow-lg",
+          borderClass,
+          project.link && "cursor-pointer"
+        )}
+      >
+        <Wrapper {...wrapperProps} className="block">
+          <div className="relative aspect-video w-full overflow-hidden">
+            <Image
+              src={project.image}
+              alt={project.title}
+              fill
+              className="object-cover transition-transform duration-250 group-hover:scale-105"
+            />
           </div>
 
-          <h3 className="text-lg font-semibold leading-snug tracking-tight">
-            {project.title}
-          </h3>
+          <div className="flex flex-col gap-3 p-5">
+            <div className="flex flex-wrap gap-1.5">
+              {project.tags.map((tag) => (
+                <Tag key={tag} label={tag} />
+              ))}
+            </div>
 
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            {project.description}
-          </p>
+            <h3 className="text-lg font-semibold leading-snug tracking-tight">
+              {project.title}
+            </h3>
 
-          <div className="mt-auto pt-2">
-            {project.nda ? (
-              <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-                <Lock className="size-3" />
-                Under NDA — Contact for details
-              </span>
-            ) : project.link ? (
-              <span
-                className={cn(
-                  buttonVariants({ variant: "ghost", size: "sm" }),
-                  "gap-1.5 px-0 text-xs"
-                )}
-              >
-                View Case Study <ExternalLink className="size-3" />
-              </span>
-            ) : null}
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              {project.description}
+            </p>
+
+            <div className="mt-auto pt-2">
+              {project.nda ? (
+                <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+                  <Lock className="size-3" />
+                  Under NDA — Contact for details
+                </span>
+              ) : project.link ? (
+                <span
+                  className={cn(
+                    buttonVariants({ variant: "ghost", size: "sm" }),
+                    "gap-1.5 px-0 text-xs"
+                  )}
+                >
+                  View Case Study <ExternalLink className="size-3" />
+                </span>
+              ) : null}
+            </div>
           </div>
-        </div>
-      </Wrapper>
-    </Card>
+        </Wrapper>
+      </Card>
+    </motion.div>
   );
 }
