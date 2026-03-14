@@ -14,9 +14,28 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Tanvi Sharma — Product Designer",
+  title: {
+    default: "Tanvi Sharma — Product Designer",
+    template: "%s | Tanvi Sharma",
+  },
   description:
     "I get a real kick out of making things that just work. No fuss, no confusion — just good design that helps people get things done.",
+  metadataBase: new URL("https://tanvisharma.design"),
+  openGraph: {
+    title: "Tanvi Sharma — Product Designer",
+    description:
+      "I get a real kick out of making things that just work. No fuss, no confusion — just good design that helps people get things done.",
+    url: "https://tanvisharma.design",
+    siteName: "Tanvi Sharma",
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Tanvi Sharma — Product Designer",
+    description:
+      "I get a real kick out of making things that just work. No fuss, no confusion — just good design that helps people get things done.",
+  },
 };
 
 export default function RootLayout({
