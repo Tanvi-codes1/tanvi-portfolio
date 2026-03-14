@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Space_Grotesk } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { Navbar } from "@/components/layout/navbar";
+import { Footer } from "@/components/layout/footer";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -22,7 +24,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" id="top" suppressHydrationWarning>
       <body className={`${spaceGrotesk.variable} font-sans antialiased`}>
         <ThemeProvider
           attribute="class"
@@ -31,7 +33,9 @@ export default function RootLayout({
           disableTransitionOnChange={false}
         >
           <TooltipProvider>
-            {children}
+            <Navbar />
+            <div className="min-h-screen">{children}</div>
+            <Footer />
           </TooltipProvider>
         </ThemeProvider>
       </body>
