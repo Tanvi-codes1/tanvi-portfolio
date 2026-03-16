@@ -43,7 +43,7 @@ export function AboutCard() {
 
         <div className="relative aspect-square w-full overflow-hidden rounded-xl md:w-56 lg:w-64">
           <Image
-            src="/images/profile.svg"
+            src="/images/about.jpg"
             alt={siteConfig.name}
             fill
             className="object-cover"

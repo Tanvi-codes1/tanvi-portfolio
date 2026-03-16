@@ -41,15 +41,16 @@ export function ProjectCard({
     <motion.div
       whileHover={prefersReducedMotion ? {} : { scale: 1.02 }}
       transition={{ duration: 0.25 }}
+      className="h-full"
     >
       <Card
         className={cn(
-          "group overflow-hidden border-2 p-0 transition-shadow duration-250 hover:shadow-lg",
+          "group h-full overflow-hidden border-2 p-0 transition-shadow duration-250 hover:shadow-lg",
           borderClass,
           project.link && "cursor-pointer"
         )}
       >
-        <Wrapper {...wrapperProps} className="block">
+        <Wrapper {...wrapperProps} className="flex h-full flex-col">
           <div className="relative aspect-video w-full overflow-hidden">
             <Image
               src={project.image}
@@ -59,7 +60,7 @@ export function ProjectCard({
             />
           </div>
 
-          <div className="flex flex-col gap-3 p-5">
+          <div className="flex flex-1 flex-col gap-3 p-5">
             <div className="flex flex-wrap gap-1.5">
               {project.tags.map((tag) => (
                 <Tag key={tag} label={tag} />

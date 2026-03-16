@@ -1,8 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { siteConfig } from "@/lib/config";
@@ -12,26 +10,46 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
-  const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeHash, setActiveHash] = useState("#hero");
   const prefersReducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    const sections = ["hero", "projects", "about", "contact"];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveHash(`#${entry.target.id}`);
+          }
+        }
+      },
+      { rootMargin: "-40% 0px -50% 0px" }
+    );
+
+    for (const id of sections) {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    }
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/50 bg-background/80 backdrop-blur-xl">
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 md:px-8">
-        <Link
-          href="/"
-          className="text-lg font-bold tracking-tight"
+        <a
+          href="#hero"
+          className="font-display text-lg font-bold tracking-tight"
           onClick={() => setMobileOpen(false)}
         >
           {siteConfig.displayName}
-        </Link>
+        </a>
 
         {/* Desktop nav */}
         <div className="hidden items-center gap-1 md:flex">
           {siteConfig.navLinks.map((link) => {
-            const isActive =
-              !link.external && pathname === link.href;
+            const isActive = !link.external && activeHash === link.href;
 
             return (
               <div key={link.href} className="relative">
@@ -47,7 +65,7 @@ export function Navbar() {
                     {link.label}
                   </a>
                 ) : (
-                  <Link
+                  <a
                     href={link.href}
                     className={cn(
                       buttonVariants({ variant: "ghost", size: "sm" }),
@@ -68,7 +86,7 @@ export function Navbar() {
                         }}
                       />
                     )}
-                  </Link>
+                  </a>
                 )}
               </div>
             );
@@ -123,17 +141,17 @@ export function Navbar() {
                     {link.label}
                   </a>
                 ) : (
-                  <Link
+                  <a
                     key={link.href}
                     href={link.href}
                     className={cn(
                       "rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-foreground",
-                      pathname === link.href && "bg-accent text-foreground"
+                      activeHash === link.href && "bg-accent text-foreground"
                     )}
                     onClick={() => setMobileOpen(false)}
                   >
                     {link.label}
-                  </Link>
+                  </a>
                 )
               )}
             </div>

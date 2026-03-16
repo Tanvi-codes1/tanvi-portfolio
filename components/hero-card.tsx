@@ -42,7 +42,7 @@ export function HeroCard() {
         <div className="flex flex-col justify-center gap-6">
           <Stagger index={0} reduced={prefersReducedMotion}>
             {siteConfig.available && <AvailabilityBadge />}
-            <div>
+            <div className="mt-4">
               <p className="text-sm font-medium text-muted-foreground">
                 {siteConfig.greeting}
               </p>
@@ -111,7 +111,7 @@ export function HeroCard() {
           className="relative aspect-square w-full overflow-hidden rounded-xl md:aspect-[3/4] md:w-64 lg:w-72"
         >
           <Image
-            src="/images/profile.svg"
+            src="/images/profile.png"
             alt={`${siteConfig.name} — ${siteConfig.role}`}
             fill
             className="object-cover"
